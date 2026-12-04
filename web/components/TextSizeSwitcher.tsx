@@ -29,7 +29,10 @@ export function TextSizeSwitcher() {
                   : "border-teal bg-cream text-teal hover:bg-teal-light",
               ].join(" ")}
             >
-              <span aria-hidden="true" className={`font-display leading-none ${SAMPLE_CLASS[option]}`}>
+              <span
+                aria-hidden="true"
+                className={`font-display leading-none ${SAMPLE_CLASS[option]}`}
+              >
                 Aa
               </span>
               <span>{TEXT_SIZE_PRESETS[option].label}</span>

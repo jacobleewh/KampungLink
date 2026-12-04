@@ -1,0 +1,53 @@
+// Identical environment for everyone: VS Code "Reopen in Container" or GitHub Codespaces.
+// Node 20 + pnpm in the workspace container, MySQL 8 as a sibling service on the same network,
+// so DATABASE_URL=mysql://kl:kl@localhost:3306/kampunglink works unchanged.
+{
+  "name": "KampungLink",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "shutdownAction": "stopCompose",
+
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+
+  "containerEnv": {
+    // MySQL comes from the compose file, so setup must not try to start Docker.
+    "KL_SKIP_DOCKER": "1"
+  },
+
+  "forwardPorts": [3000, 8787, 3306],
+  "portsAttributes": {
+    "3000": { "label": "web", "onAutoForward": "openBrowser" },
+    "8787": { "label": "api (/docs)", "onAutoForward": "notify" },
+    "3306": { "label": "mysql", "onAutoForward": "silent" }
+  },
+
+  // Runs once when the container is created: deps, .env files, migrations, seed.
+  "postCreateCommand": "sudo corepack enable && pnpm run setup",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "cweijan.vscode-mysql-client2",
+        "eamodio.gitlens"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true,
+        "editor.codeActionsOnSave": { "source.fixAll.eslint": "explicit" },
+        "typescript.tsdk": "node_modules/typescript/lib"
+      }
+    },
+    "codespaces": {
+      "openFiles": ["README.md"]
+    }
+  },
+
+  // 4 GB is enough for Next.js dev + MySQL; keeps Codespaces on the cheapest machine type.
+  "hostRequirements": { "cpus": 2, "memory": "4gb" }
+}
