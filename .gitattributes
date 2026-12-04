@@ -1,0 +1,8 @@
+# Keep LF everywhere so shell scripts and hooks run in Linux containers, Codespaces and CI.
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.mp3 binary
+*.wav binary
+*.m4a binary

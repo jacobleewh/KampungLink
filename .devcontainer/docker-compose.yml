@@ -1,0 +1,32 @@
+# Dev container / Codespaces only. Local development without a container uses ../docker-compose.yml.
+services:
+  app:
+    image: mcr.microsoft.com/devcontainers/typescript-node:1-20-bookworm
+    volumes:
+      - ../..:/workspaces:cached
+    # Keep the container alive; VS Code attaches to it.
+    command: sleep infinity
+    # Share MySQL's network so "localhost:3306" reaches the database, same as on a laptop.
+    network_mode: service:mysql
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: kampunglink
+      MYSQL_USER: kl
+      MYSQL_PASSWORD: kl
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ukl", "-pkl"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  mysql-data:

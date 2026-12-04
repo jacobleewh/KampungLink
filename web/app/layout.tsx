@@ -14,7 +14,11 @@ const lexend = Lexend({ subsets: ["latin"], variable: "--font-lexend", display: 
 // CJK and Tamil fonts are large, so they are not preloaded; the browser only
 // fetches them when those scripts appear on the page.
 const notoSC = Noto_Sans_SC({ preload: false, variable: "--font-noto-sc", display: "swap" });
-const notoTamil = Noto_Sans_Tamil({ preload: false, variable: "--font-noto-tamil", display: "swap" });
+const notoTamil = Noto_Sans_Tamil({
+  preload: false,
+  variable: "--font-noto-tamil",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "KampungLink",

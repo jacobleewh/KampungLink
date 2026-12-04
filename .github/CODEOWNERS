@@ -1,0 +1,30 @@
+# Who reviews what. GitHub auto-requests the owner of every folder a PR touches.
+# Replace the four placeholders with real GitHub usernames (keep the @).
+# Later lines win over earlier ones.
+
+# Default: back end / cloud owner reviews anything not listed below (root config, scripts, docs).
+*                         @REPLACE-area-b-backend
+
+# A - front end
+/web/                     @REPLACE-area-a-frontend
+
+# B - back end and cloud
+/api/                     @REPLACE-area-b-backend
+/api/src/db/              @REPLACE-area-b-backend
+/api/drizzle/             @REPLACE-area-b-backend
+/infra/                   @REPLACE-area-b-backend
+/docker-compose.yml       @REPLACE-area-b-backend
+/.devcontainer/           @REPLACE-area-b-backend
+/.github/                 @REPLACE-area-b-backend
+
+# C - AI agent
+/api/src/ai/              @REPLACE-area-c-ai
+/api/src/agent/           @REPLACE-area-c-ai
+/api/src/pipeline/        @REPLACE-area-c-ai
+
+# D - data and seed
+/api/scripts/seed/        @REPLACE-area-d-data
+/api/data/                @REPLACE-area-d-data
+
+# Shared contracts break both sides, so front end and back end both review.
+/packages/shared/         @REPLACE-area-a-frontend @REPLACE-area-b-backend

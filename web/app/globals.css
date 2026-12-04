@@ -8,29 +8,29 @@
  */
 @theme inline {
   /* Surfaces and text */
-  --color-cream: #fbf5e9;        /* page background */
-  --color-cream-deep: #f3e9d4;   /* cards, panels */
-  --color-ink: #2b2a28;          /* body text, ~13:1 on cream */
-  --color-ink-muted: #5c5750;    /* secondary text, ~6.5:1 on cream */
+  --color-cream: #fbf5e9; /* page background */
+  --color-cream-deep: #f3e9d4; /* cards, panels */
+  --color-ink: #2b2a28; /* body text, ~13:1 on cream */
+  --color-ink-muted: #5c5750; /* secondary text, ~6.5:1 on cream */
 
   /* Actions */
-  --color-teal: #0f5e5c;         /* buttons, links, ~7:1 on cream, white text ~7.5:1 */
-  --color-teal-dark: #0a4644;    /* hover / pressed */
-  --color-teal-light: #d6ebe8;   /* selected background, teal text on it ~6:1 */
+  --color-teal: #0f5e5c; /* buttons, links, ~7:1 on cream, white text ~7.5:1 */
+  --color-teal-dark: #0a4644; /* hover / pressed */
+  --color-teal-light: #d6ebe8; /* selected background, teal text on it ~6:1 */
 
   /* Urgency (always with a word + icon, never colour alone) */
-  --color-urgency-watch: #7a5200;       /* Watch */
+  --color-urgency-watch: #7a5200; /* Watch */
   --color-urgency-watch-bg: #fdf0cf;
-  --color-urgency-visit: #a8460f;       /* Visit today */
+  --color-urgency-visit: #a8460f; /* Visit today */
   --color-urgency-visit-bg: #fde3d2;
-  --color-urgency-emergency: #b3261e;   /* Emergency */
+  --color-urgency-emergency: #b3261e; /* Emergency */
   --color-urgency-emergency-bg: #fbdcd9;
 
   /* Fonts (CSS variables come from next/font in app/layout.tsx) */
-  --font-sans: var(--font-atkinson), var(--font-noto-sc), var(--font-noto-tamil),
-    system-ui, sans-serif;
-  --font-display: var(--font-lexend), var(--font-noto-sc), var(--font-noto-tamil),
-    system-ui, sans-serif;
+  --font-sans:
+    var(--font-atkinson), var(--font-noto-sc), var(--font-noto-tamil), system-ui, sans-serif;
+  --font-display:
+    var(--font-lexend), var(--font-noto-sc), var(--font-noto-tamil), system-ui, sans-serif;
 }
 
 /*
