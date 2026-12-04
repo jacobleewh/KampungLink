@@ -1,30 +1,24 @@
 # Who reviews what. GitHub auto-requests the owner of every folder a PR touches.
-# Replace the four placeholders with real GitHub usernames (keep the @).
-# Later lines win over earlier ones.
+# Later lines win over earlier ones. Areas are described in CLAUDE.md (Team rules).
 
-# Default: back end / cloud owner reviews anything not listed below (root config, scripts, docs).
-*                         @REPLACE-area-b-backend
+# B - back end and cloud: default owner for everything not listed below
+# (root config, scripts/, docs, .devcontainer/, docker-compose.yml)
+*                         @jacobleewh
+/api/                     @jacobleewh
+/api/src/db/              @jacobleewh
+/api/drizzle/             @jacobleewh
+/infra/                   @jacobleewh
+/.github/                 @jacobleewh
+/packages/shared/         @jacobleewh
 
 # A - front end
-/web/                     @REPLACE-area-a-frontend
-
-# B - back end and cloud
-/api/                     @REPLACE-area-b-backend
-/api/src/db/              @REPLACE-area-b-backend
-/api/drizzle/             @REPLACE-area-b-backend
-/infra/                   @REPLACE-area-b-backend
-/docker-compose.yml       @REPLACE-area-b-backend
-/.devcontainer/           @REPLACE-area-b-backend
-/.github/                 @REPLACE-area-b-backend
+/web/                     @as0yirs12
 
 # C - AI agent
-/api/src/ai/              @REPLACE-area-c-ai
-/api/src/agent/           @REPLACE-area-c-ai
-/api/src/pipeline/        @REPLACE-area-c-ai
+/api/src/ai/              @Jer4ld
+/api/src/agent/           @Jer4ld
+/api/src/pipeline/        @Jer4ld
 
 # D - data and seed
-/api/scripts/seed/        @REPLACE-area-d-data
-/api/data/                @REPLACE-area-d-data
-
-# Shared contracts break both sides, so front end and back end both review.
-/packages/shared/         @REPLACE-area-a-frontend @REPLACE-area-b-backend
+/api/scripts/seed/        @farhan0148
+/api/data/                @farhan0148

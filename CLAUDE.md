@@ -41,7 +41,7 @@ S1 speak-any-language voice intake. S2 "Why this rating?" timeline with personal
 
 ## Team rules (group project, 4 people)
 
-- Areas: A front end (web/), B back end and cloud (api/src/db, infra, deploy), C AI agent (api/src/ai, api/src/agent, api/src/pipeline), D data and seed (api/scripts/seed, api/data). Only touch another area when the task says so.
+- Areas and owners (GitHub usernames): A front end (web/) = as0yirs12; B back end and cloud (api/src/db, infra, deploy, .github/, packages/shared, root files) = jacobleewh; C AI agent (api/src/ai, api/src/agent, api/src/pipeline) = Jer4ld; D data and seed (api/scripts/seed, api/data) = farhan0148. Only touch another area when the task says so.
 - Shared contracts live in packages/shared (zod schemas + TypeScript types). The api validates with them and web imports them, so a mismatch breaks the build, not the demo.
 - Use @hono/zod-openapi so every api route shows up in Swagger UI at /docs. Teammates test routes there instead of asking.
 - Schema changes: edit api/src/db/schema.ts and generate a migration in the same PR. Never edit an old migration. Prefix the PR title with [schema] so everyone runs pnpm db:reset after pulling.

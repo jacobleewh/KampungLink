@@ -1,6 +1,15 @@
 # Contributing to KampungLink
 
-Four people, four areas (see `CLAUDE.md`): **A** front end (`web/`), **B** back end and cloud (`api/src/db`, `infra/`, deploy), **C** AI agent (`api/src/ai`, `api/src/agent`, `api/src/pipeline`), **D** data and seed (`api/scripts/seed`, `api/data`). Only touch another area when the prompt says so.
+Four people, four areas (see `CLAUDE.md`):
+
+| Area                 | Owns                                                                      | Owner       |
+| -------------------- | ------------------------------------------------------------------------- | ----------- |
+| A front end          | `web/`                                                                    | @as0yirs12  |
+| B back end and cloud | `api/src/db`, `infra/`, deploy, `.github/`, `packages/shared`, root files | @jacobleewh |
+| C AI agent           | `api/src/ai`, `api/src/agent`, `api/src/pipeline`                         | @Jer4ld     |
+| D data and seed      | `api/scripts/seed`, `api/data`                                            | @farhan0148 |
+
+Only touch another area when the prompt says so.
 
 ## First time
 
